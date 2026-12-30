@@ -1,13 +1,25 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from '../../routing';
-import { assetUrl } from '../../routing';
-
-export default function Page() {
+import AppShell, { Icon, Mascot } from '../../components/Interface';
+export default function Welcome() {
   return (
-    <>
-      <h1>{'HELOOOOOOOOOOO'}</h1>
-
-      <p>{'This is the protected content.'}</p>
-    </>
+    <AppShell active="dashboard" title="Welcome" eyebrow="You’re signed in">
+      <div className="bb-panel bb-empty">
+        <Mascot />
+        <h1>You’re in. Where to first?</h1>
+        <p>Pick a lab, browse the courses, or carry on from your dashboard.</p>
+        <div className="bb-hero-actions">
+          <Link to="/practice" className="bb-button bb-button-primary">
+            Find a lab <Icon name="arrow" size={16} />
+          </Link>
+          <Link to="/courses" className="bb-button bb-button-secondary">
+            Browse courses
+          </Link>
+          <Link to="/dashboard" className="bb-button bb-button-quiet">
+            My dashboard
+          </Link>
+        </div>
+      </div>
+    </AppShell>
   );
 }

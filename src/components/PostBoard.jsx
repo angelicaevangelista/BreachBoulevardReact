@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Icon } from './Interface';
 import LabMarkup from './LabMarkup';
 
 const initialPost = {
@@ -19,37 +20,35 @@ function Post({ post }) {
   const [comments, setComments] = useState(post.comments);
   // Deliberately raw HTML is confined to this original XSS teaching lab.
   return (
-    <div className="bg-gray-800 rounded-lg shadow-md p-6">
-      <div className="flex justify-between items-center">
+    <div className="lab-post">
+      <div>
         <LabMarkup html={post.title} title="Post title preview" />
-        <p className="text-sm text-gray-400">{post.timestamp}</p>
+        <p className="lab-post-meta">{post.timestamp}</p>
       </div>
       <LabMarkup html={post.content} title="Post content preview" />
-      <div className="mt-4 flex items-center space-x-4">
-        <button className="flex items-center text-gray-400 hover:text-orange-500">
-          <i className="fas fa-arrow-up mr-1" /> <span>{post.votes}</span>
-        </button>
+      <div className="lab-post-actions">
+        <span>
+          <Icon name="heart" size={15} /> {post.votes}
+        </span>
         <button
-          className="text-sm text-gray-400 hover:underline"
+          type="button"
+          className="bb-button bb-button-quiet"
           aria-expanded={open}
           onClick={() => setOpen((value) => !value)}
         >
           Comments ({comments.length})
         </button>
-        <button className="flex items-center text-gray-400 hover:text-orange-500">
-          <i className="fas fa-share mr-1" /> Share
-        </button>
       </div>
-      <div className={`${open ? '' : 'hidden '}mt-4 space-y-4`}>
+      <div className={`${open ? '' : 'hidden '}bb-form`}>
         <textarea
           rows="2"
-          className="w-full p-2 border border-gray-700 rounded-lg bg-gray-900 text-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500"
+          aria-label="Write a comment"
           placeholder="Write a comment..."
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
         />
         <button
-          className="bg-orange-600 text-white py-1 px-4 rounded-lg hover:bg-orange-700 transition"
+          className="bb-button bb-button-soft"
           onClick={() => {
             setComments((value) => [...value, draft]);
             setDraft('');
@@ -87,14 +86,14 @@ export default function PostBoard() {
   }
   return (
     <>
-      <div className="bg-gray-800 rounded-lg shadow-md p-6 mb-6">
-        <h2 className="text-lg font-bold text-orange-500 mb-4">Create a Post</h2>
-        <form id="postForm" className="space-y-4" onSubmit={submit}>
+      <div className="lab-post">
+        <h2>Create a Post</h2>
+        <form id="postForm" className="bb-form" onSubmit={submit}>
           <input
             type="text"
             id="postTitle"
             placeholder="Title"
-            className="w-full p-3 border border-gray-700 rounded-lg bg-gray-900 text-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            aria-label="Post title"
             required
             value={title}
             onChange={(event) => setTitle(event.target.value)}
@@ -103,19 +102,16 @@ export default function PostBoard() {
             id="postContent"
             rows="4"
             placeholder="Content..."
-            className="w-full p-3 border border-gray-700 rounded-lg bg-gray-900 text-gray-200 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            aria-label="Post content"
             value={content}
             onChange={(event) => setContent(event.target.value)}
           />
-          <button
-            type="submit"
-            className="bg-orange-600 text-white py-2 px-4 rounded-lg hover:bg-orange-700 transition"
-          >
+          <button type="submit" className="bb-button bb-button-primary">
             Post
           </button>
         </form>
       </div>
-      <div id="posts" className="space-y-6">
+      <div id="posts">
         {posts.map((post) => (
           <Post key={post.id} post={post} />
         ))}

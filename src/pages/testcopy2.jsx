@@ -1,12 +1,37 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from '../routing';
-import { Brand, Icon, Mascot } from '../components/Interface';
+import { Icon, Mascot } from '../components/Interface';
 import QuizTerminal from '../components/QuizTerminal';
-import FaqItem from '../components/FaqItem';
+import { FaqList, JoinBanner, PublicFooter, PublicHeader } from '../components/PublicLayout';
+import { homeFaqs } from '../data/faqs';
+import { practiceLabs } from '../data/practice-labs';
 import LearningJourney from '../components/LearningJourney';
 import LabWalkthrough from '../components/LabWalkthrough';
 import SqlPlayground from '../components/SqlPlayground';
-import ThemeToggle from '../components/ThemeToggle';
+const labIcons = ['terminal', 'code', 'key', 'eye', 'shield', 'book'];
+const extras = [
+  [
+    'shield',
+    'Fix-it mode',
+    'Break the login, then repair the code behind it. Your fix is checked against the same attack.',
+    'Try the SQL lab',
+    '/practice/sql-injection',
+  ],
+  [
+    'search',
+    'Story missions',
+    'Open a case file, question the witnesses, and follow the clues through connected labs.',
+    'Open the case desk',
+    '/missions',
+  ],
+  [
+    'heart',
+    'The community',
+    'Walk the 3D Boulevard, visit its streets, and share what you’ve learned with other learners.',
+    'Visit the Boulevard',
+    '/community',
+  ],
+];
 export default function Home() {
   const [disclaimerVisible, setDisclaimerVisible] = useState(true);
   const home = useRef(null);
@@ -37,18 +62,7 @@ export default function Home() {
   }, []);
   return (
     <div className="bb-ui bb-home" ref={home}>
-      <nav className="bb-public-header">
-        <Brand />
-        <div className="bb-home-links">
-          <ThemeToggle />
-          <Link to="/about">About</Link>
-          <Link to="/practice">Labs</Link>
-          <Link to="/access" className="bb-button bb-button-primary">
-            Get Started
-            <Icon name="arrow" size={16} />
-          </Link>
-        </div>
-      </nav>
+      <PublicHeader />
       <header className="bb-home-hero">
         <div>
           <span className="bb-eyebrow">
@@ -190,6 +204,51 @@ export default function Home() {
       </section>
       <LearningJourney />
       <LabWalkthrough />
+      <section className="bb-home-section bb-reveal" aria-labelledby="first-labs-title">
+        <span className="bb-eyebrow">
+          <Icon name="flask" size={15} /> SIX GOOD PLACES TO START
+        </span>
+        <h2 id="first-labs-title">Pick your first mystery.</h2>
+        <p>Each guided lab takes a few minutes and comes with hints and a lesson.</p>
+        <div className="bb-home-labs">
+          {practiceLabs
+            .filter((lab) => lab.track === 'guided')
+            .map((lab, index) => (
+              <Link to={`/practice/${lab.id}`} key={lab.id}>
+                <span className="bb-stat-icon">
+                  <Icon name={labIcons[index % labIcons.length]} />
+                </span>
+                <span>
+                  <strong>{lab.title}</strong>
+                  <small>
+                    {lab.category} · {lab.minutes} min
+                  </small>
+                </span>
+                <Icon name="arrow" size={17} />
+              </Link>
+            ))}
+        </div>
+      </section>
+      <section className="bb-home-section bb-reveal" aria-labelledby="more-title">
+        <span className="bb-eyebrow">
+          <Icon name="spark" size={15} /> MORE THAN A LIST OF LABS
+        </span>
+        <h2 id="more-title">There’s a whole street to explore.</h2>
+        <div className="bb-home-features">
+          {extras.map(([icon, title, copy, action, to]) => (
+            <article className="bb-home-feature" key={title}>
+              <span className="bb-stat-icon">
+                <Icon name={icon} />
+              </span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+              <Link to={to} className="bb-feature-link">
+                {action} <Icon name="arrow" size={15} />
+              </Link>
+            </article>
+          ))}
+        </div>
+      </section>
       <section className="bb-home-section bb-reveal" id="playground">
         <span className="bb-eyebrow">
           <Icon name="terminal" size={15} /> A LITTLE TASTE OF THE ADVENTURE
@@ -216,46 +275,10 @@ export default function Home() {
       <section className="bb-home-section bb-reveal">
         <span className="bb-eyebrow">A FEW LITTLE ANSWERS</span>
         <h2>Curious about the details?</h2>
-        <div className="bb-home-faq">
-          {[
-            [
-              'Do I need experience?',
-              'No. Start with a beginner lab and use the hints whenever you need them. Curiosity is a great first step.',
-            ],
-            [
-              'Are these real attacks?',
-              'The guided practice labs simulate vulnerable behavior using fictional data. They’re a controlled place to learn how weaknesses work and how to fix them.',
-            ],
-            [
-              'Will my progress be saved?',
-              'Yes. When you sign in, completed guided labs are saved to your account so you can return to your learning path.',
-            ],
-            [
-              'How do I get access?',
-              'Choose Get Started and sign in with Google or a confirmed email account. Then enter the course access code shared by your administrator.',
-            ],
-          ].map(([question, answer]) => (
-            <FaqItem
-              key={question}
-              question={question}
-              buttonClass="bb-faq-button"
-              iconClass="fa-plus"
-              answerClass="bb-faq-answer"
-            >
-              {answer}
-            </FaqItem>
-          ))}
-        </div>
+        <FaqList items={homeFaqs} />
       </section>
-      <footer className="bb-home-bottom">
-        <Brand />
-        <span>A little practice. A safer tomorrow.</span>
-        <div>
-          <Link to="/privacy">Privacy notice</Link>
-          <Link to="/about">About</Link>
-          <Link to="/access">Get Started</Link>
-        </div>
-      </footer>
+      <JoinBanner />
+      <PublicFooter />
       {disclaimerVisible && (
         <aside id="disclaimer" className="bb-disclaimer">
           <Icon name="shield" size={24} />

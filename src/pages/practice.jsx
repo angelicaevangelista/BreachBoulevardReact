@@ -5,9 +5,11 @@ import AppShell, { Icon, Mascot } from '../components/Interface';
 import useLabProgress from '../hooks/useLabProgress';
 import TargetWebsite from '../components/labs/TargetWebsite';
 import { learnerTimeZoneHeaders } from '../data/learner-timezone';
+import { fixChallenges } from '../data/fix-challenges';
+import FixIt from '../components/labs/FixIt';
 import { findMission } from '../data/missions';
 export const labIcons = ['terminal', 'code', 'key', 'eye', 'shield', 'book'];
-function Challenge({ lab, onComplete, solved, caseReturn }) {
+function Challenge({ lab, onComplete, solved, caseReturn, fixed, onFixed }) {
   const [values, setValues] = useState(() => ({
     ...Object.fromEntries(lab.fields.map((field) => [field.key, field.initial])),
     ...(lab.difficulty === 'Hard' ? { stage: 'discover' } : {}),
@@ -15,7 +17,8 @@ function Challenge({ lab, onComplete, solved, caseReturn }) {
   const [hints, setHints] = useState(0),
     [result, setResult] = useState(null),
     [busy, setBusy] = useState(false);
-  const request = useRef(null);
+  const request = useRef(null),
+    fixTitle = useRef(null);
   const [proof, setProof] = useState(''),
     [flagAttempt, setFlagAttempt] = useState('');
   useEffect(() => () => request.current?.abort(), []);
@@ -74,7 +77,11 @@ function Challenge({ lab, onComplete, solved, caseReturn }) {
           <p>{lab.summary}</p>
         </div>
         <span className={`bb-tag ${solved ? 'bb-tag-green' : 'bb-tag-orange'}`}>
-          {solved ? '✓ Completed' : `${lab.difficulty} · ${lab.minutes} min`}
+          {fixed
+            ? '✓ Broken & fixed'
+            : solved
+              ? '✓ Completed'
+              : `${lab.difficulty} · ${lab.minutes} min`}
         </span>
       </div>
       {lab.difficulty === 'Hard' && (
@@ -202,6 +209,18 @@ function Challenge({ lab, onComplete, solved, caseReturn }) {
                   )}
                   <h3>How to prevent it</h3>
                   <p>{lab.lesson}</p>
+                  {fixChallenges[lab.id] && !fixed && (
+                    <button
+                      type="button"
+                      className="bb-button bb-button-primary"
+                      onClick={() => {
+                        fixTitle.current?.scrollIntoView({ block: 'center' });
+                        fixTitle.current?.focus({ preventScroll: true });
+                      }}
+                    >
+                      <Icon name="shield" size={15} /> Now fix the code
+                    </button>
+                  )}
                   <Link
                     className="bb-button bb-button-soft"
                     to={caseReturn || `/practice/${next.id}`}
@@ -255,6 +274,16 @@ function Challenge({ lab, onComplete, solved, caseReturn }) {
           </p>
         </section>
       </div>
+      {fixChallenges[lab.id] && (
+        <FixIt
+          labId={lab.id}
+          challenge={fixChallenges[lab.id]}
+          titleRef={fixTitle}
+          unlocked={solved}
+          fixed={fixed}
+          onFixed={onFixed}
+        />
+      )}
     </>
   );
 }
@@ -271,7 +300,8 @@ export default function Practice() {
   const caseReturn = missionChapter
     ? `/missions?case=${mission.id}&chapter=${mission.chapters.indexOf(missionChapter) + 1}`
     : null;
-  const { progress, loading, error, completed, recordCompletion, reload } = useLabProgress();
+  const { progress, loading, error, completed, recordCompletion, fixed, recordFix, reload } =
+    useLabProgress();
   const [query, setQuery] = useState(''),
     [difficulty, setDifficulty] = useState('all'),
     [status, setStatus] = useState('all');
@@ -324,6 +354,8 @@ export default function Practice() {
               solved={Boolean(progress[id])}
               onComplete={recordCompletion}
               caseReturn={caseReturn}
+              fixed={fixed.includes(id)}
+              onFixed={recordFix}
             />
           </>
         ) : (
@@ -464,7 +496,11 @@ export default function Practice() {
                         <Icon name={labIcons[index % labIcons.length]} size={23} />
                       </span>
                       <span className={`bb-tag ${progress[item.id] ? 'bb-tag-green' : ''}`}>
-                        {progress[item.id] ? '✓ Completed' : item.difficulty}
+                        {fixed.includes(item.id)
+                          ? '✓ Broken & fixed'
+                          : progress[item.id]
+                            ? '✓ Completed'
+                            : item.difficulty}
                       </span>
                     </div>
                     <p className="bb-lab-category">

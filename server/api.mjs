@@ -1,8 +1,15 @@
 import path from 'node:path';
 import { projectRoot, readServerConfig } from './config.mjs';
 import { AdminAuth } from './admin-auth.mjs';
-import { LearnerAuth, AuthError, completedLabs, requireSameOrigin } from './learner-auth.mjs';
+import {
+  LearnerAuth,
+  AuthError,
+  completedLabs,
+  fixedLabs,
+  requireSameOrigin,
+} from './learner-auth.mjs';
 import { evaluatePracticeLab } from './practice-labs.mjs';
+import { evaluateFix } from './fix-labs.mjs';
 import { practiceStreak } from './streaks.mjs';
 import { createHoneyService } from './honey.mjs';
 import {
@@ -197,6 +204,7 @@ export function createApiHandler({
         json(res, 200, {
           success: true,
           completed: completedLabs(student),
+          fixed: fixedLabs(student),
           streak: practiceStreak(student, { timeZoneHint: req.headers['x-learner-timezone'] }),
         });
         return true;
@@ -220,6 +228,17 @@ export function createApiHandler({
           input: await readJson(req),
         });
         json(res, result.status, result.body);
+        return true;
+      }
+      const fixRoute = route.match(/^\/api\/practice\/([a-z-]+)\/fix$/);
+      if (fixRoute) {
+        if (!requireMethod(req, res, ['POST'])) return true;
+        const result = evaluateFix(fixRoute[1], await readJson(req));
+        if (!result) throw new HttpError(404, 'Fix-it challenge not found.');
+        if (learner && !completedLabs(student).includes(fixRoute[1]))
+          throw new HttpError(409, 'Complete this lab before repairing it.');
+        if (result.fixed && learner) await learner.saveFix(fixRoute[1], student);
+        json(res, 200, result);
         return true;
       }
       const practiceRoute = route.match(/^\/api\/practice\/([a-z-]+)$/);

@@ -19,6 +19,7 @@ export default function useLabProgress() {
   const [loading, setLoading] = useState(Boolean(userId));
   const [error, setError] = useState('');
   const [streak, setStreak] = useState(null);
+  const [fixed, setFixed] = useState([]);
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     if (!userId || !streak) return;
@@ -58,6 +59,8 @@ export default function useLabProgress() {
           throw new Error('Your progress couldn’t be loaded. Try again.');
         if (!controller.signal.aborted) {
           setStreak(data.streak || null);
+          if (Array.isArray(data.fixed))
+            setFixed((previous) => [...new Set([...previous, ...data.fixed])]);
           setProgress((previous) => ({
             ...previous,
             ...Object.fromEntries(data.completed.map((id) => [id, true])),
@@ -93,6 +96,8 @@ export default function useLabProgress() {
     loading,
     error,
     recordCompletion,
+    fixed,
+    recordFix: (id) => setFixed((previous) => [...new Set([...previous, id])]),
     reload: () => setRetry((value) => value + 1),
     completed: practiceLabs.filter((lab) => progress[lab.id]),
   };

@@ -251,6 +251,33 @@ test('verified progress is scoped to the current account and uploaded files enfo
     await f.close();
   }
 });
+test('fix-it repairs need a completed lab and are saved to the account', async () => {
+  const f = await fixture();
+  const headers = { Cookie: 'bb_learner=session' };
+  const fix = (values) =>
+    f.request('/api/practice/sql-injection/fix', {
+      method: 'POST',
+      headers,
+      body: { sql: '"SELECT * FROM users WHERE username = ? AND password = ?"', values },
+    });
+  const progress = async () => (await f.request('/api/account/progress', { headers })).json();
+  try {
+    assert.equal((await fix('username, password')).status, 409);
+    await f.request('/api/practice/sql-injection', {
+      method: 'POST',
+      headers,
+      body: { username: "' OR '1'='1" },
+    });
+    assert.equal((await (await fix('password, username')).json()).fixed, false);
+    assert.deepEqual((await progress()).fixed, []);
+    assert.equal((await (await fix('username, password')).json()).fixed, true);
+    const saved = await progress();
+    assert.deepEqual(saved.fixed, ['sql-injection']);
+    assert.deepEqual(saved.completed, ['idor', 'sql-injection']);
+  } finally {
+    await f.close();
+  }
+});
 test('official Supabase cookie adapter enforces HttpOnly, Secure, host-only cookies and PKCE', async () => {
   const cookieHeaders = new Map();
   let captured;

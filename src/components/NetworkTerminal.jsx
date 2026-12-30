@@ -64,11 +64,7 @@ export default function NetworkTerminal() {
     }
   }
   return (
-    <div
-      id="terminal"
-      ref={terminal}
-      className="p-4 bg-gray-900 rounded-lg shadow-lg h-96 overflow-y-auto"
-    >
+    <div id="terminal" ref={terminal} className="lab-terminal">
       <div id="output">
         <p>
           Type an IP address or domain to fetch information (e.g.,{' '}

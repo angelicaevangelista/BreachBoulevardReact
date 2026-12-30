@@ -1,4 +1,5 @@
 import { practiceLabs } from '../src/data/practice-labs.js';
+import { fixChallengeIds } from '../src/data/fix-challenges.js';
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from '@supabase/ssr';
 import { readServerConfig } from './config.mjs';
 import { practiceStreak, recordPracticeDay } from './streaks.mjs';
@@ -51,6 +52,11 @@ export function completedLabs(user) {
   const ids = practiceLabs.map((lab) => lab.id);
   return Array.isArray(user?.user_metadata?.bb_completed_labs)
     ? user.user_metadata.bb_completed_labs.filter((id) => ids.includes(id))
+    : [];
+}
+export function fixedLabs(user) {
+  return Array.isArray(user?.user_metadata?.bb_fixed_labs)
+    ? user.user_metadata.bb_fixed_labs.filter((id) => fixChallengeIds.includes(id))
     : [];
 }
 export class LearnerAuth {
@@ -155,6 +161,13 @@ export class LearnerAuth {
       throw new AuthError(503, 'Lab completed, but progress could not be saved. Please retry.');
     this.savedStreak = practiceStreak({ user_metadata: { ...user?.user_metadata, ...activity } });
     return completed;
+  }
+  async saveFix(id, user) {
+    const { error } = await this.client().auth.updateUser({
+      data: { bb_fixed_labs: [...new Set([...fixedLabs(user), id])] },
+    });
+    if (error)
+      throw new AuthError(503, 'Your fix is correct, but it could not be saved. Please retry.');
   }
   async handle(route, { readJson, json, requireMethod }) {
     const { req, res } = this;

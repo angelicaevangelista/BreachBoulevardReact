@@ -9,6 +9,43 @@ import ThemeToggle from './components/ThemeToggle';
 import NotFound from './components/NotFound';
 import { assetUrl, Link, resolvePage, routePaths, useRouter } from './routing';
 
+// These pages draw the shared header, which already has account and theme controls.
+const shellPages = [
+  'practice.html',
+  'labs.html',
+  'content/main.html',
+  'dashboard.html',
+  'community.html',
+  'missions.html',
+  'account-profile.html',
+  'access/main.html',
+  'csrf.html',
+  'dom.html',
+  'file-injection.html',
+  'IDOR.html',
+  'index.html',
+  'profile.html',
+  'profile2.html',
+  'terminal/terminal.html',
+  'terminalfeature.html',
+  'tutorial/Union-based-sql-injection.html',
+  'upload.html',
+  'uploads/index.html',
+  'vulnerabilities/error-based-sql-injection.html',
+  'vulnerabilities/union-based-sql-injection.html',
+  'XSS.html',
+  'testupload.html',
+];
+const themedPages = [
+  ...shellPages,
+  'testcopy2.html',
+  'about.html',
+  'faq.html',
+  'privacy.html',
+  'reset-password.html',
+  'access/access.html',
+  'access/admin.html',
+];
 function DocumentFrame({ page, children }) {
   useLayoutEffect(() => {
     const previous = {
@@ -73,18 +110,7 @@ export default function App() {
   if (!Page) return <NotFound />;
   return (
     <DocumentFrame key={source} page={page}>
-      {![
-        'testcopy2.html',
-        'practice.html',
-        'labs.html',
-        'content/main.html',
-        'dashboard.html',
-        'community.html',
-        'missions.html',
-        'account-profile.html',
-        'access/access.html',
-        'access/admin.html',
-      ].includes(source) && <ThemeToggle className="bb-theme-standalone" />}
+      {!themedPages.includes(source) && <ThemeToggle className="bb-theme-standalone" />}
       {source === 'access/admin.html' ? (
         <AdminGate>
           <Page />
@@ -99,17 +125,7 @@ export default function App() {
           'landingpage.html',
           'landingpagetest.html',
         ].includes(source) ? (
-        <LearnerGate
-          integrated={[
-            'practice.html',
-            'labs.html',
-            'content/main.html',
-            'dashboard.html',
-            'community.html',
-            'missions.html',
-            'account-profile.html',
-          ].includes(source)}
-        >
+        <LearnerGate integrated={shellPages.includes(source)}>
           <Page />
         </LearnerGate>
       ) : (

@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link } from '../routing';
+import PublicPage from '../components/PublicLayout';
 
 const sections = [
   [
@@ -46,83 +46,45 @@ const sections = [
 ];
 export default function Privacy() {
   return (
-    <div className="min-h-screen bg-[#0d1b2a] text-white">
-      <nav className="bg-orange-500 px-6 py-4 flex flex-wrap justify-between gap-4">
-        <Link to="/" className="text-xl font-bold">
-          Breach Boulevard
-        </Link>
-        <Link to="/access" className="hover:underline">
-          Sign in
-        </Link>
-      </nav>
-      <main className="max-w-3xl mx-auto px-6 py-12 space-y-8">
-        <header>
-          <p className="text-orange-400 text-sm font-semibold">Breach Boulevard</p>
-          <h1 className="text-4xl font-bold mt-3">Privacy notice</h1>
-          <p className="text-gray-400 mt-3">Last updated: 1 November 2026</p>
-          <p className="text-gray-300 mt-5">
-            This notice describes how this cybersecurity learning website handles accounts, saved
-            lab progress, and files you submit.
-          </p>
-        </header>
+    <PublicPage
+      eyebrow="LAST UPDATED 1 NOVEMBER 2026"
+      icon="lock"
+      title="Privacy notice"
+      intro="This notice describes how this cybersecurity learning website handles accounts, saved lab progress, and files you submit."
+    >
+      <div className="bb-home-section bb-prose">
         {sections.map(([title, paragraphs]) => (
-          <section key={title} className="space-y-4 text-gray-300 leading-relaxed">
-            <h2 className="text-xl font-bold text-orange-400">{title}</h2>
+          <section key={title}>
+            <h2>{title}</h2>
             {paragraphs.map((text) => (
               <p key={text}>{text}</p>
             ))}
           </section>
         ))}
-        <section className="space-y-4 text-gray-300">
-          <h2 className="text-xl font-bold text-orange-400">Provider information</h2>
+        <section>
+          <h2>Provider information</h2>
           <p>
-            <a
-              className="text-orange-400 underline"
-              href="https://vercel.com/legal/privacy-policy"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noreferrer">
               Vercel privacy policy
             </a>{' '}
             ·{' '}
-            <a
-              className="text-orange-400 underline"
-              href="https://supabase.com/privacy"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://supabase.com/privacy" target="_blank" rel="noreferrer">
               Supabase privacy policy
             </a>{' '}
             ·{' '}
-            <a
-              className="text-orange-400 underline"
-              href="https://policies.google.com/privacy"
-              target="_blank"
-              rel="noreferrer"
-            >
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">
               Google privacy policy
             </a>
           </p>
         </section>
-        <section className="space-y-4 text-gray-300">
-          <h2 className="text-xl font-bold text-orange-400">Contact</h2>
+        <section>
+          <h2>Contact</h2>
           <p>
             For questions about this website’s handling of your information, contact{' '}
-            <a
-              href="mailto:angelicaevangelista04@gmail.com"
-              className="text-orange-400 underline break-all"
-            >
-              angelicaevangelista04@gmail.com
-            </a>
-            .
+            <a href="mailto:angelicaevangelista04@gmail.com">angelicaevangelista04@gmail.com</a>.
           </p>
         </section>
-        <footer className="border-t border-gray-700 pt-6">
-          <Link to="/" className="text-orange-400 hover:underline">
-            Back to Breach Boulevard
-          </Link>
-        </footer>
-      </main>
-    </div>
+      </div>
+    </PublicPage>
   );
 }
