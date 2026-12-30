@@ -1,43 +1,26 @@
-import React, { useState } from 'react';
-import LabMarkup from '../../components/LabMarkup';
-import { Link } from '../../routing';
-import { assetUrl } from '../../routing';
-
-export default function Page() {
-  const [name, setName] = useState('');
-  const [greeting, setGreeting] = useState('');
+import React from 'react';
+import LabPage from '../../components/labs/LabPage';
+import { DomForm, ReflectedForm } from '../../components/labs/NameForms';
+export default function CompareXss() {
   return (
-    <>
-      <h1>{'Welcome to the Vulnerable Website'}</h1>
-
-      <p>{'This page is vulnerable to Cross-Site Scripting (XSS).'}</p>
-
-      <form action={assetUrl('api/labs/reflected-xss')} method={'post'}>
-        <label htmlFor={'name'}>{'Enter your name:'}</label>
-
-        <input type={'text'} id={'name'} name={'name'} />
-
-        <input type={'submit'} defaultValue={'Submit'} />
-      </form>
-
-      <h1>{'Welcome to the Vulnerable Website'}</h1>
-
-      <p>{'This page is vulnerable to DOM-based XSS.'}</p>
-
-      <p>{'Enter your name:'}</p>
-
-      <input
-        type={'text'}
-        id={'nameInput'}
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-      />
-
-      <button onClick={() => setGreeting('Hello, ' + name + '!')}>{'Submit'}</button>
-
-      <div id="greeting">
-        <LabMarkup html={greeting} title="DOM XSS preview" />
-      </div>
-    </>
+    <LabPage
+      title="Two greetings, two weaknesses"
+      category="Cross-Site Scripting"
+      summary="Compare a reply built by the server with one built in your browser."
+      site="compare.lab.invalid"
+      steps={[
+        'Send <b>Bee</b> through the server form.',
+        'Come back and send the same text through the browser form.',
+        'Think about where each one should have made your text safe.',
+      ]}
+      lesson="Escape output on the server, and use textContent in the browser. Fixing one does not fix the other."
+      next={['Back to practice labs', '/practice']}
+    >
+      <h2>Built by the server</h2>
+      <ReflectedForm />
+      <hr />
+      <h2>Built by the browser</h2>
+      <DomForm />
+    </LabPage>
   );
 }

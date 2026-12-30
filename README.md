@@ -150,6 +150,16 @@ learner session. Get Started shows Google (recommended) and email/password sign-
 before the original access-code step. See [Auth setup](supabase/AUTH_SETUP.md) for
 Google, confirmation email, password reset, and production configuration.
 
+## Fix-it mode
+
+After completing the SQL injection lab, learners repair the vulnerable sign-in code
+by editing its query and values. `POST /api/practice/:id/fix` checks the repair by
+reading its text; submitted code is never executed. Both `?` and `$1`/`$2`
+placeholders are accepted. Fixes are saved in Supabase user metadata as
+`bb_fixed_labs`, so no migration is needed. They are separate from lab completions
+and do not add streak days. Challenges live in `src/data/fix-challenges.js` and
+their checkers in `server/fix-labs.mjs`.
+
 ## CTF practice
 
 The CTF collection contains five Easy, five Medium, and five Hard challenges.

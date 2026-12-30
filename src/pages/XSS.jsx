@@ -1,50 +1,22 @@
-import React, { useState } from 'react';
-import { Link } from '../routing';
-import { assetUrl } from '../routing';
+import React from 'react';
+import LabPage from '../components/labs/LabPage';
 import PostBoard from '../components/PostBoard';
-
-export default function Page() {
+export default function StoredXss() {
   return (
-    <>
-      <aside className={'bg-gray-800 w-64 py-6 px-4 flex flex-col space-y-6'}>
-        <h2 className={'text-2xl font-bold text-orange-500'}>{'ReadIT'}</h2>
-
-        <nav>
-          <ul className={'space-y-4'}>
-            <li>
-              <a href={'#'} className={'flex items-center text-gray-300 hover:text-white'}>
-                <i className={'fas fa-home mr-3'}></i>
-                {' Home\n          '}
-              </a>
-            </li>
-
-            <li>
-              <a href={'#'} className={'flex items-center text-gray-300 hover:text-white'}>
-                <i className={'fas fa-fire-alt mr-3'}></i>
-                {' Popular\n          '}
-              </a>
-            </li>
-
-            <li>
-              <a href={'#'} className={'flex items-center text-gray-300 hover:text-white'}>
-                <i className={'fas fa-compass mr-3'}></i>
-                {' Explore\n          '}
-              </a>
-            </li>
-
-            <li>
-              <a href={'#'} className={'flex items-center text-gray-300 hover:text-white'}>
-                <i className={'fas fa-plus-circle mr-3'}></i>
-                {' Create Community\n          '}
-              </a>
-            </li>
-          </ul>
-        </nav>
-      </aside>
-
-      <main className={'flex-1 p-6'}>
-        <PostBoard />
-      </main>
-    </>
+    <LabPage
+      title="A post that keeps on running"
+      category="Stored XSS"
+      summary="ReadIT saves posts exactly as written, then shows them to everyone who visits."
+      site="readit.lab.invalid"
+      steps={[
+        'Write a normal post.',
+        'Write another with <b>bold</b> in the content.',
+        'Try <img src=x onerror=alert(1)> in a comment. It runs inside an isolated preview.',
+      ]}
+      lesson="Escape saved text when you show it, and use a sanitizer if people may write HTML."
+      next={['Take on the full lab', '/practice/xss']}
+    >
+      <PostBoard />
+    </LabPage>
   );
 }

@@ -64,11 +64,7 @@ export default function LinuxTerminal() {
     }
   }
   return (
-    <div
-      id="terminal-container"
-      ref={terminal}
-      className="w-full h-full overflow-y-auto p-4 font-mono text-sm"
-    >
+    <div id="terminal-container" ref={terminal} className="lab-terminal">
       <div id="output">
         {!cleared && (
           <>

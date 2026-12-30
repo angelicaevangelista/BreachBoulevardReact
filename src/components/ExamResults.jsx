@@ -19,25 +19,21 @@ export function searchExamResults(query) {
 export default function ExamResults({ query }) {
   if (query === null) return null;
   const records = searchExamResults(query);
-  if (!records.length) return <p className="text-red-600">No results found for "{query}".</p>;
+  if (!records.length) return <p>No results found for "{query}".</p>;
   return (
-    <table className="w-full bg-white text-left rounded-lg shadow-md">
-      <thead className="bg-orange-600 text-white">
+    <table className="lab-table">
+      <thead>
         <tr>
           {['ID', 'Course', 'Semester', 'Grade'].map((label) => (
-            <th key={label} className="py-2 px-4">
-              {label}
-            </th>
+            <th key={label}>{label}</th>
           ))}
         </tr>
       </thead>
       <tbody>
         {records.map((record) => (
-          <tr key={record.id} className="hover:bg-gray-200">
+          <tr key={record.id}>
             {Object.values(record).map((value, index) => (
-              <td key={index} className="py-2 px-4">
-                {value}
-              </td>
+              <td key={index}>{value}</td>
             ))}
           </tr>
         ))}

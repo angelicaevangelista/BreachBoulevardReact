@@ -25,7 +25,8 @@
     "path": "privacy.html",
     "title": "Privacy | Breach Boulevard",
     "body": {
-      "class": "bg-[#0d1b2a] text-white font-sans"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -35,7 +36,8 @@
     "path": "reset-password.html",
     "title": "Reset Password | Breach Boulevard",
     "body": {
-      "class": "bg-[#0d1b2a] text-white font-sans"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -54,9 +56,10 @@
   },
   {
     "path": "about.html",
-    "title": "About Us | Breach Boulevard",
+    "title": "About | Breach Boulevard",
     "body": {
-      "class": "bg-[#0d1b2a] text-white font-sans"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -86,11 +89,14 @@
   },
   {
     "path": "access/main.html",
-    "title": "Main Website",
-    "body": {},
+    "title": "Welcome | Breach Boulevard",
+    "body": {
+      "class": "",
+      "style": ""
+    },
     "css": "",
     "links": [],
-    "tailwind": false
+    "tailwind": true
   },
   {
     "path": "cards.html",
@@ -124,40 +130,43 @@
   },
   {
     "path": "csrf.html",
-    "title": "CSRF Form Example",
-    "body": {},
+    "title": "CSRF Lab | Breach Boulevard",
+    "body": {
+      "class": "",
+      "style": ""
+    },
     "css": "",
     "links": [],
-    "tailwind": false
+    "tailwind": true
   },
   {
     "path": "dom.html",
-    "title": "DOM-based XSS Example",
-    "body": {},
+    "title": "DOM XSS Lab | Breach Boulevard",
+    "body": {
+      "class": "",
+      "style": ""
+    },
     "css": "",
     "links": [],
-    "tailwind": false
+    "tailwind": true
   },
   {
     "path": "faq.html",
-    "title": "FAQ Section",
+    "title": "Help & FAQ | Breach Boulevard",
     "body": {
-      "class": "bg-gray-100 p-6"
+      "class": "",
+      "style": ""
     },
-    "css": "\n        .rotate-180 {\n            transform: rotate(180deg);\n        }\n        .rotate-0 {\n            transform: rotate(0deg);\n        }\n        .transition-transform {\n            transition: transform 0.3s;\n        }\n    \n",
-    "links": [
-      {
-        "rel": "stylesheet",
-        "href": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
-      }
-    ],
+    "css": "",
+    "links": [],
     "tailwind": true
   },
   {
     "path": "file-injection.html",
-    "title": "Profile Management",
+    "title": "File Type Lab | Breach Boulevard",
     "body": {
-      "class": "bg-[#0d1b2a] text-white min-h-screen"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -165,19 +174,25 @@
   },
   {
     "path": "IDOR.html",
-    "title": "",
-    "body": {},
+    "title": "IDOR Lab | Breach Boulevard",
+    "body": {
+      "class": "",
+      "style": ""
+    },
     "css": "",
     "links": [],
-    "tailwind": false
+    "tailwind": true
   },
   {
     "path": "index.html",
-    "title": "XSS Vulnerable Page",
-    "body": {},
+    "title": "Reflected XSS Lab | Breach Boulevard",
+    "body": {
+      "class": "",
+      "style": ""
+    },
     "css": "",
     "links": [],
-    "tailwind": false
+    "tailwind": true
   },
   {
     "path": "labs.html",
@@ -212,9 +227,10 @@
   },
   {
     "path": "profile.html",
-    "title": "Profile Management",
+    "title": "Profile Upload | Breach Boulevard",
     "body": {
-      "class": "bg-[#0d1b2a] text-white min-h-screen"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -222,9 +238,10 @@
   },
   {
     "path": "profile2.html",
-    "title": "Profile Management",
+    "title": "Training Profile | Breach Boulevard",
     "body": {
-      "class": "bg-[#0d1b2a] text-white min-h-screen"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -232,9 +249,10 @@
   },
   {
     "path": "terminal/terminal.html",
-    "title": "Linux Terminal",
+    "title": "Linux Terminal | Breach Boulevard",
     "body": {
-      "class": "bg-black text-white h-screen"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -257,9 +275,10 @@
   },
   {
     "path": "terminalfeature.html",
-    "title": "Terminal Emulator",
+    "title": "Network Terminal | Breach Boulevard",
     "body": {
-      "class": "bg-black text-green-500 font-mono h-screen"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -313,35 +332,43 @@
   },
   {
     "path": "tutorial/Union-based-sql-injection.html",
-    "title": "Interactive SQL Injection Tutorial",
+    "title": "SQL Walkthrough | Breach Boulevard",
     "body": {
-      "class": "flex justify-center items-center min-h-screen relative"
+      "class": "",
+      "style": ""
     },
-    "css": "\n    body {\n      background-color: #0d1b2a;\n      color: white;\n      font-family: 'Arial', sans-serif;\n      padding: 20px;\n    }\n\n    /* Overlay styles for dramatic focus */\n    .overlay {\n      position: fixed;\n      top: 0;\n      left: 0;\n      width: 100vw;\n      height: 100vh;\n      background: rgba(0, 0, 0, 0.8);\n      z-index: 10;\n    }\n\n    /* Floating square card */\n    .floating-card {\n      position: absolute;\n      z-index: 20;\n      background-color: white;\n      color: #0d1b2a;\n      border-radius: 20px;\n      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);\n      padding: 30px;\n      width: 360px;\n      font-size: 1rem;\n    }\n\n    .floating-card h2 {\n      font-size: 1.4rem;\n      font-weight: bold;\n      color: orange;\n    }\n\n    .floating-card p {\n      margin-top: 10px;\n      font-size: 1rem;\n      line-height: 1.5;\n    }\n\n    /* Arrow pointing to the active input/button */\n    .arrow {\n      position: absolute;\n      width: 30px;\n      height: 30px;\n      background-color: white;\n      z-index: 20;\n      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);\n      transform: rotate(45deg);\n    }\n\n    /* Highlight styles for focused areas */\n    .highlight {\n      position: relative;\n      z-index: 30;\n      border: 3px solid orange;\n      border-radius: 20px;\n      animation: blink 1s infinite;\n    }\n\n    @keyframes blink {\n      50% {\n        opacity: 0.7;\n      }\n    }\n\n    /* Form container */\n    .container {\n      position: relative;\n      background-color: white;\n      color: #0d1b2a;\n      border-radius: 20px;\n      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);\n      padding: 50px;\n      margin-top: 120px;\n      width: 90%;\n      max-width: 450px;\n    }\n\n    .disabled {\n      pointer-events: none;\n      background-color: rgba(13, 27, 42, 0.5);\n      color: rgba(255, 255, 255, 0.5);\n    }\n  \n",
+    "css": "",
     "links": [],
     "tailwind": true
   },
   {
     "path": "upload.html",
-    "title": "Profile Picture Upload",
-    "body": {},
-    "css": "\n        body {\n            font-family: Arial, sans-serif;\n            background-color: #f2f2f2;\n            margin: 0;\n            padding: 0;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n        }\n        \n        .container {\n            background-color: #fff;\n            padding: 20px;\n            border-radius: 15px;\n            box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);\n            width: 300px;\n        }\n        \n        h1 {\n            text-align: center;\n            margin-bottom: 20px;\n        }\n        \n        form {\n            display: flex;\n            flex-direction: column;\n            align-items: center;\n        }\n        \n        label {\n            margin-bottom: 10px;\n        }\n        \n        input[type=\"file\"] {\n            padding: 10px;\n            margin-bottom: 20px;\n            border-radius: 10px;\n            border: 2px solid #ccc;\n            width: 100%;\n            box-sizing: border-box;\n        }\n        \n        input[type=\"submit\"] {\n            background-color: #4CAF50;\n            color: white;\n            padding: 10px 20px;\n            border: none;\n            border-radius: 10px;\n            cursor: pointer;\n        }\n        \n        input[type=\"submit\"]:hover {\n            background-color: #45a049;\n        }\n    \n",
+    "title": "File Upload | Breach Boulevard",
+    "body": {
+      "class": "",
+      "style": ""
+    },
+    "css": "",
     "links": [],
-    "tailwind": false
+    "tailwind": true
   },
   {
     "path": "uploads/index.html",
-    "title": "XSS Vulnerable Page",
-    "body": {},
+    "title": "Compare XSS | Breach Boulevard",
+    "body": {
+      "class": "",
+      "style": ""
+    },
     "css": "",
     "links": [],
-    "tailwind": false
+    "tailwind": true
   },
   {
     "path": "vulnerabilities/error-based-sql-injection.html",
-    "title": "E-Commerce Search Demo",
+    "title": "Error-based SQL Lab | Breach Boulevard",
     "body": {
-      "class": "bg-gray-100 text-gray-900"
+      "class": "",
+      "style": ""
     },
     "css": "",
     "links": [],
@@ -349,41 +376,36 @@
   },
   {
     "path": "vulnerabilities/union-based-sql-injection.html",
-    "title": "Student Portal",
+    "title": "Union-based SQL Lab | Breach Boulevard",
     "body": {
-      "class": "bg-[#0d1b2a] text-white min-h-screen flex flex-col"
+      "class": "",
+      "style": ""
     },
-    "css": "\n    body::-webkit-scrollbar {\n      width: 8px;\n    }\n    body::-webkit-scrollbar-thumb {\n      background-color: rgba(255, 127, 36, 0.8);\n      border-radius: 8px;\n    }\n  \n",
-    "links": [
-      {
-        "rel": "stylesheet",
-        "href": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-      }
-    ],
+    "css": "",
+    "links": [],
     "tailwind": true
   },
   {
     "path": "XSS.html",
-    "title": "ReadIT",
+    "title": "Stored XSS Lab | Breach Boulevard",
     "body": {
-      "class": "bg-gray-900 text-gray-200 min-h-screen flex"
+      "class": "",
+      "style": ""
     },
-    "css": "\n    body::-webkit-scrollbar {\n      width: 8px;\n    }\n    body::-webkit-scrollbar-thumb {\n      background-color: rgba(255, 127, 36, 0.8);\n      border-radius: 8px;\n    }\n  \n",
-    "links": [
-      {
-        "rel": "stylesheet",
-        "href": "https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
-      }
-    ],
+    "css": "",
+    "links": [],
     "tailwind": true
   },
   {
     "path": "testupload.html",
-    "title": "File Upload Vulnerability",
-    "body": {},
+    "title": "Unsafe Upload Lab | Breach Boulevard",
+    "body": {
+      "class": "",
+      "style": ""
+    },
     "css": "",
     "links": [],
-    "tailwind": false
+    "tailwind": true
   },
   {
     "path": "dashboard.html",

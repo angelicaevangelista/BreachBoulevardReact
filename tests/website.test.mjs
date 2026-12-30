@@ -5,6 +5,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import { JSDOM, VirtualConsole } from 'jsdom';
 import { practiceStreak } from '../server/streaks.mjs';
+import { evaluateFix } from '../server/fix-labs.mjs';
 import { missionCases, emptyMissionState } from '../src/data/missions.js';
 import { createMissionService } from '../server/missions.mjs';
 import { memoryMissionStore } from './fixtures/missions.mjs';
@@ -167,7 +168,10 @@ test('privacy notice is public without an account and links back to the website'
   const s = await open('privacy.html', { app: true, url: 'http://localhost/privacy', user: null });
   assert.equal(s.d.querySelector('h1').textContent, 'Privacy notice');
   assert.match(s.d.body.textContent, /OpenID, email, and profile/);
-  assert.equal(s.d.querySelector('a[href="/"]').textContent, 'Breach Boulevard');
+  assert.equal(
+    s.d.querySelector('a[href="/"]').getAttribute('aria-label'),
+    'Breach Boulevard home'
+  );
   assert.deepEqual(s.requests, []);
   assert.deepEqual(s.errors, []);
   await s.close();
@@ -272,6 +276,31 @@ test('learning journey selects each step and links to the relevant experience', 
   await s.click(buttons[2]);
   assert.match(journey.textContent, /Completed labs are saved to your account/);
   assert.equal(journey.querySelector('.bb-journey-link').getAttribute('href'), '/access');
+  assert.deepEqual(s.errors, []);
+  await s.close();
+});
+test('fix-it mode stays locked until the lab is solved, then checks the repair', async () => {
+  const options = { app: true, url: 'http://localhost/practice/sql-injection' };
+  const locked = await open('practice.html', options);
+  assert.match(locked.d.querySelector('#fix-it').textContent, /Locked/);
+  assert.equal(locked.d.querySelector('#fix-sql'), null);
+  await locked.close();
+  const s = await open('practice.html', {
+    ...options,
+    progress: ['sql-injection'],
+    fetch: async (url, init) => ({
+      ok: true,
+      json: async () => evaluateFix('sql-injection', JSON.parse(init.body)),
+    }),
+  });
+  await s.submit('#fix-it form');
+  assert.match(s.d.querySelector('.fix-it-result').textContent, /still being pasted/);
+  await s.fill('#fix-sql', '"SELECT * FROM users WHERE username = ? AND password = ?"');
+  await s.fill('#fix-values', 'username, password');
+  await s.submit('#fix-it form');
+  assert.equal(s.requests.at(-1)[0], '/api/practice/sql-injection/fix');
+  assert.equal(s.d.querySelectorAll('.fix-it-result .is-pass').length, 3);
+  assert.match(s.d.querySelector('.bb-page-heading').textContent, /Broken & fixed/);
   assert.deepEqual(s.errors, []);
   await s.close();
 });
@@ -542,6 +571,51 @@ test('the legacy labs route offers 21 working selectable lab cards', async () =>
   assert.ok(s.d.querySelector('button[type="submit"],form button'));
   assert.deepEqual(s.errors, []);
   await s.close();
+});
+test('public pages share one header and footer, and every footer link opens a page', async () => {
+  for (const url of ['/', '/about', '/faq', '/privacy', '/reset-password']) {
+    const s = await open('testcopy2.html', { app: true, url: 'http://localhost' + url });
+    assert.equal(s.d.querySelectorAll('.bb-public-header').length, 1, url);
+    assert.equal(s.d.querySelectorAll('.bb-theme-toggle').length, 1, url);
+    const links = [...s.d.querySelectorAll('.bb-site-footer a')];
+    assert.ok(links.length > 8, url);
+    for (const link of links)
+      assert.ok(s.w.harness.resolvePage(link.getAttribute('href')), link.getAttribute('href'));
+    assert.deepEqual(s.errors, []);
+    await s.close();
+  }
+});
+test('landing page lists the guided labs and links to missions, community and fix-it mode', async () => {
+  const s = await open('testcopy2.html');
+  assert.equal(s.d.querySelectorAll('.bb-home-labs a').length, 6);
+  for (const to of ['/missions', '/community', '/practice/sql-injection'])
+    assert.ok(s.d.querySelector(`.bb-feature-link[href="${to}"]`), to);
+  await s.close();
+});
+test('course labs use the shared layout with one theme control', async () => {
+  for (const page of pages.filter((p) => /Lab \|/.test(p.title) && !p.path.includes('practice'))) {
+    const s = await open(page.path, { app: true, url: 'http://localhost/' + page.path });
+    assert.ok(s.d.querySelector('.lab-window'), page.path);
+    assert.ok(s.d.querySelector('.bb-sidebar'), page.path);
+    assert.equal(s.d.querySelectorAll('.bb-theme-toggle').length, 1, page.path);
+    assert.deepEqual(s.errors, []);
+    await s.close();
+  }
+});
+test('IDOR and error-based SQL labs respond to their training inputs', async () => {
+  const idor = await open('IDOR.html');
+  await idor.fill('#orderId', '2002');
+  await idor.submit('.lab-window form');
+  assert.match(idor.d.querySelector('#orderResult').textContent, /Mira/);
+  await idor.close();
+  const sql = await open('vulnerabilities/error-based-sql-injection.html');
+  await sql.fill('#search', 'lap');
+  await sql.submit('#searchForm');
+  assert.equal(sql.d.querySelectorAll('#results li').length, 1);
+  await sql.fill('#search', "lap'");
+  await sql.submit('#searchForm');
+  assert.match(sql.d.querySelector('#results').textContent, /shop_products/);
+  await sql.close();
 });
 test('SQL lab preserves search and union-based training result', async () => {
   const s = await open('vulnerabilities/union-based-sql-injection.html');
@@ -1200,7 +1274,7 @@ test('legacy DOM XSS input is confined to an opaque sandbox rather than evaluate
   const s = await open('dom.html');
   try {
     await s.fill('#nameInput', '<img src=x onerror="parent.document.body.innerHTML=123">');
-    await s.click('button');
+    await s.submit('.lab-window form');
     const frame = s.d.querySelector('iframe');
     assert.ok(frame);
     assert.equal(frame.getAttribute('sandbox'), 'allow-scripts allow-modals');
