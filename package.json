@@ -22,12 +22,12 @@
   },
   "devDependencies": {
     "autoprefixer": "10.4.20",
-    "jsdom": "25.0.1",
-    "parse5": "7.2.1",
+    "jsdom": "27.4.0",
+    "parse5": "8.1.1",
     "postcss": "8.5.32",
     "prettier": "^3.3.3",
     "tailwindcss": "3.4.17",
-    "vite": "6.4.5"
+    "vite": "6.4.6"
   },
   "engines": {
     "node": "22.x"
